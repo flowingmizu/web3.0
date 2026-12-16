@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luna Music — Discover Every Note</title>
+  <!-- Google Fonts for Latin + Japanese -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --card-yellow: #FDF3D0;
+      --card-border: #E8D8B5;
+      --text-dark: #4A3F35;
+      --text-muted: #6E6256;
+      --heading-plum: #6D3B5E;
+      --taupe-footer: #8B7D6B;
+      --footer-text: #FDF9F2;
+      --accent-orange: #E07A5F;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      font-family: 'Nunito', sans-serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, .jp-heading {
+      font-family: 'Fredoka', 'Noto Sans JP', sans-serif;
+    }
+
+    .jp-heading {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    /* 1. Full Banner Hero */
+    .hero-banner {
+      width: 100%;
+      background-color: #FFFFFF;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-banner img {
+      width: 100%;
+      max-width: 1400px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* 2. Hero Statements */
+    .hero-statements {
+      text-align: center;
+      padding: 3rem 1.5rem 2.5rem;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .hero-statements h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      color: var(--heading-plum);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .hero-statements p {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 1.2rem;
+    }
+
+    .hero-meta {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* 3. Why We Teach Music This Way (Screenshot Layout) */
+    .why-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .why-text h2 {
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      color: var(--heading-plum);
+      margin-bottom: 1.5rem;
+    }
+
+    .why-text p {
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+    }
+
+    .why-text .closing {
+      font-style: italic;
+      color: var(--heading-plum);
+      font-weight: 600;
+    }
+
+    .why-card {
+      background-color: var(--card-yellow);
+      border: 2px solid var(--card-border);
+      border-radius: 24px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .why-card-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4 / 4.5;
+      background-color: #F6E7B8;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .why-card-img-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .why-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .why-tag {
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    /* 4. Zigzag Section */
+    .zigzag-section {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 3rem 2rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+
+    .zigzag-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .zigzag-row.reverse .zigzag-asset {
+      order: 2;
+    }
+
+    .zigzag-row.reverse .zigzag-text {
+      order: 1;
+    }
+
+    .zigzag-asset a {
+      display: block;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .zigzag-asset a:hover {
+      transform: translateY(-4px);
+    }
+
+    .zigzag-asset img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .zigzag-text h3 {
+      font-size: 1.8rem;
+      color: var(--heading-plum);
+      margin-bottom: 0.75rem;
+    }
+
+    .zigzag-text p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .coming-link {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--accent-orange);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .coming-link:hover {
+      border-color: var(--accent-orange);
+    }
+
+    /* 5. Testimonials */
+    .testimonials-section {
+      background-color: #F8F2E6;
+      padding: 4.5rem 2rem;
+    }
+
+    .testimonials-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .testimonials-section h2 {
+      text-align: center;
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      color: var(--heading-plum);
+      margin-bottom: 2.5rem;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .testimonial-card {
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 12px rgba(74, 63, 53, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .testimonial-quote {
+      font-size: 1rem;
+      color: var(--text-dark);
+      margin-bottom: 1.25rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      font-weight: 700;
+      color: var(--heading-plum);
+      font-size: 0.95rem;
+    }
+
+    .testimonial-role {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* 6. Taupe Footer */
+    .site-footer {
+      background-color: var(--taupe-footer);
+      color: var(--footer-text);
+      padding: 3.5rem 2rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(253, 249, 242, 0.25);
+    }
+
+    .footer-brand h4 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .footer-col h5 {
+      font-family: 'Fredoka', 'Noto Sans JP', sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 0.85rem;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 0.5rem;
+      font-size: 0.92rem;
+    }
+
+    .footer-col a {
+      color: var(--footer-text);
+      text-decoration: none;
+      opacity: 0.9;
+    }
+
+    .footer-col a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      max-width: 1150px;
+      margin: 1.5rem auto 0;
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .why-section,
+      .zigzag-row,
+      .testimonials-grid,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .zigzag-row.reverse .zigzag-asset,
+      .zigzag-row.reverse .zigzag-text {
+        order: unset;
+      }
+
+      .why-section {
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Full Banner Hero -->
+  <header class="hero-banner">
+    <img src="your-doggie-banner.png" alt="Welcome to Luna Music — Miiko the Scottie dog in a hot air balloon">
+  </header>
+
+  <!-- 2. Hero Statements -->
+  <section class="hero-statements">
+    <h1>Discover Every Note.</h1>
+    <p>Join Miiko on an interactive and immersive musical learning journey through rhythm, melody, and musical styles.</p>
+    <p class="hero-meta">Created by a music educator · Free sample available</p>
+  </section>
+
+  <!-- 3. Why We Teach Music This Way -->
+  <section class="why-section">
+    <div class="why-text">
+      <h2>Why We Teach Music This Way</h2>
+      <p>In the Miikoverse Music Series, children set out on an adventure to discover how music works and why.</p>
+      <p>Each workbook introduces musical concepts step by step. Each musical concept is introduced gradually and reinforced through thoughtful repetition, so students understand the concept, not just memorize it.</p>
+      <p>On every page, a cute animal friend is waiting to explore with you. Lessons come to life in a whimsical world of animal characters, where each character introduces a new musical concept in a playful, memorable way.</p>
+      <p>Students are encouraged to begin creating their own music early on. By applying the ideas they learn, theory becomes a tool for making music, not just completing homework.</p>
+      <p>Adults, you can step back and watch. Let children find their own rhythm and make something of their own. There is no straight line in learning, and that is what makes it theirs.</p>
+      <p>Safari Trek is the first stop on a longer journey. Every scribble, note, and experiment is a small discovery, and each discovery gives them the confidence to open the next book. Teachers, you will take them the rest of the way. This book simply opens the door.</p>
+      <p class="closing">Discover every note.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-card-img-placeholder">
+        <!-- Replace with your Miiko winking image -->
+        <img src="miiko-winking.png" alt="Miiko the Scottie dog winking">
+      </div>
+      <div class="why-tags">
+        <span class="why-tag">Miiko · Explorer Guide</span>
+        <span class="why-tag">Whale · Low &amp; Soft</span>
+        <span class="why-tag">Dolphin · High &amp; Playful</span>
+        <span class="why-tag">Zebra · Piano Keys</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Zigzag Section (Safari / Ocean / Jungle) -->
+  <section class="zigzag-section">
+
+    <!-- Safari: Image Left, Text Right -->
+    <div class="zigzag-row">
+      <div class="zigzag-asset">
+        <a href="#safari" title="Safari Trek — Coming Soon">
+          <img src="tent.png" alt="Safari Trek tent">
+        </a>
+      </div>
+      <div class="zigzag-text">
+        <h3>狐の世界 <span style="font-size:1rem; font-weight:400; color:var(--text-muted);">— Safari Trek</span></h3>
+        <p>Coming soon. A storybook adventure through rhythm and steady beat, where children explore the sounds of the wild with their animal guides.</p>
+        <a href="#safari" class="coming-link">Coming soon →</a>
+      </div>
+    </div>
+
+    <!-- Ocean: Text Left, Image Right (Reversed) -->
+    <div class="zigzag-row reverse">
+      <div class="zigzag-asset">
+        <a href="#ocean" title="Ocean Dive — Coming Soon">
+          <img src="submarine.png" alt="Ocean Dive yellow submarine">
+        </a>
+      </div>
+      <div class="zigzag-text">
+        <h3>Ocean Dive</h3>
+        <p>Coming soon. Dive into pitch and melody with whale songs and dolphin leaps, discovering how high and low sounds move like waves.</p>
+        <a href="#ocean" class="coming-link">Coming soon →</a>
+      </div>
+    </div>
+
+    <!-- Jungle: Image Left, Text Right -->
+    <div class="zigzag-row">
+      <div class="zigzag-asset">
+        <a href="#jungle" title="Jungle Jam — Coming Soon">
+          <img src="chameleon.png" alt="Jungle Jam chameleon">
+        </a>
+      </div>
+      <div class="zigzag-text">
+        <h3>Jungle Jam</h3>
+        <p>Coming soon. Explore tempo, musical styles, and creative expression with a chameleon who changes with every sound.</p>
+        <a href="#jungle" class="coming-link">Coming soon →</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 5. Testimonials -->
+  <section class="testimonials-section">
+    <div class="testimonials-inner">
+      <h2>What Teachers &amp; Parents Say</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"My students don't even realize they're learning theory. They just want to know what Miiko and the animals are up to next."</p>
+          <div>
+            <div class="testimonial-author">Sarah M.</div>
+            <div class="testimonial-role">Elementary Music Teacher</div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"It's rare to find a workbook that lets kids create from the very first page instead of just filling in blanks. The Miikoverse makes music feel approachable."</p>
+          <div>
+            <div class="testimonial-author">David L.</div>
+            <div class="testimonial-role">Homeschool Parent</div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"The step-by-step progression is gentle but effective. My 6-year-old actually understands what a rhythm is because she remembers the character behind it."</p>
+          <div>
+            <div class="testimonial-author">Emily R.</div>
+            <div class="testimonial-role">Private Piano Instructor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Taupe Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h4>Luna Music</h4>
+        <p>Miikoverse Music Series — helping young musicians understand and create.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="workbooks.html">狐の世界 — Workbook Series</a></li>
+          <li><a href="free-material.html">先生のラウンジ — Teacher's Lounge</a></li>
+          <li><a href="miikos-corner.html">美子のコーナー — Miiko's Corner</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="#">Free Sample Download</a></li>
+          <li><a href="mailto:hello@lunamusic.com">hello@lunamusic.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Luna Music. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
